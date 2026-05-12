@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-border: #2a2a40;
+  --color-input: #2a2a40;
+  --color-ring: #00e5ff;
+  --color-background: #11111a;
+  --color-foreground: #e2e8f0;
+  --color-primary: #00e5ff;
+  --color-primary-foreground: #11111a;
+  --color-secondary: #1a1a2e;
+  --color-secondary-foreground: #e2e8f0;
+  --color-destructive: #ff2a55;
+  --color-destructive-foreground: #e2e8f0;
+  --color-muted: #1e1e2f;
+  --color-muted-foreground: #8b9bb4;
+  --color-accent: #e94560;
+  --color-accent-foreground: #ffffff;
+  --color-popover: #1a1a2e;
+  --color-popover-foreground: #e2e8f0;
+  --color-card: #161625;
+  --color-card-foreground: #e2e8f0;
+  --color-sidebar: #0f0f16;
+  --color-sidebar-foreground: #8b9bb4;
+  --color-sidebar-accent: #1e1e2f;
+  --color-sidebar-accent-foreground: #ffffff;
+  --radius: 0.75rem;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.7 0.005 286);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.5 0.005 286);
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, oklch(0.95 0.002 247), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Glass morphism */
+.glass {
+  background: oklch(1 0 0 / 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.922 0.004 286.32 / 0.5);
+}
+
+/* Gradient badge backgrounds */
+.badge-critical {
+  background: linear-gradient(135deg, oklch(0.577 0.245 27.325), oklch(0.637 0.237 15.325));
+  color: white;
+}
+
+.badge-high {
+  background: linear-gradient(135deg, oklch(0.705 0.213 47.604), oklch(0.765 0.193 57.604));
+  color: white;
+}
+
+.badge-medium {
+  background: linear-gradient(135deg, oklch(0.795 0.184 86.047), oklch(0.855 0.164 96.047));
+  color: oklch(0.3 0.05 60);
+}
+
+.badge-low {
+  background: linear-gradient(135deg, oklch(0.527 0.154 150.07), oklch(0.587 0.134 160.07));
+  color: white;
+}
+
+/* Status colors */
+.status-active { color: oklch(0.527 0.154 150.07); }
+.status-pending { color: oklch(0.795 0.184 86.047); }
+.status-suspended { color: oklch(0.577 0.245 27.325); }
+.status-terminated { color: oklch(0.45 0.03 286); }
+
+.status-approved { color: #00e5ff; }
+.status-rejected { color: #ff2a55; }
+.status-requires_update { color: #e94560; }
+
+/* Neon Utilities */
+.neon-glow {
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.5), inset 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 229, 255, 0.8);
+}
+
+.neon-text {
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+}
+
+.neon-glow-pink {
+  box-shadow: 0 0 10px rgba(233, 69, 96, 0.5), inset 0 0 10px rgba(233, 69, 96, 0.2);
+}
+
+.neon-border-pink {
+  border: 1px solid rgba(233, 69, 96, 0.8);
+}
+
+.neon-text-pink {
+  text-shadow: 0 0 8px rgba(233, 69, 96, 0.8);
+}
+
+.glass-dark {
+  background: rgba(22, 22, 37, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
